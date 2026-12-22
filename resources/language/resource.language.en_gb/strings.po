@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Pin / unpin folder"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Pin folder"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Unpin folder"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Pinned: %s"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Unpinned: %s"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Unpin %s?"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Script could not be started"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Script failed (code %s)"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Folder could not be read"
+msgstr ""
+
+msgctxt "#30100"
+msgid "General"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Show all pinned folders on the start page"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Ask before unpinning"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Run a script when unpinning"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Script"
+msgstr ""

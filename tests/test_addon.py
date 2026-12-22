@@ -1,0 +1,77 @@
+"""Run: python3 tests/test_addon.py   (Kodi itself is replaced by stubs)"""
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for module in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcplugin', 'xbmcvfs'):
+    sys.modules[module] = mock.MagicMock()
+sys.modules['xbmcvfs'].translatePath = lambda path: path
+sys.path.insert(0, ROOT)
+
+from resources.lib import actions, hook, store, view  # noqa: E402
+
+
+class PinTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.file = os.path.join(self.temp.name, 'profile', 'pins.json')
+
+    def test_store(self):
+        pins = store.Store(self.file)
+        pins.pin('smb://u:p@nas/tv/Ä/', 'Ä')
+        again = store.Store(self.file)
+        self.assertTrue(again.is_pinned('smb://nas/tv/Ä'))
+        again.unpin('smb://nas/tv/Ä/')
+        self.assertEqual(store.Store(self.file).pins, [])
+
+    def run_hook(self, content, mode):
+        script = os.path.join(self.temp.name, 'h.sh')
+        with open(script, 'w') as handle:
+            handle.write(content)
+        os.chmod(script, mode)
+        log = os.path.join(self.temp.name, 'hook.log')
+        with mock.patch.object(hook.xbmc.Monitor(), 'waitForAbort', return_value=False):
+            code = hook.run(script, "/a/it's $(x) & b/", 'L', log)
+        with open(log) as handle:
+            return code, handle.read()
+
+    def test_hook(self):
+        for mode in (0o644, 0o755):
+            self.assertEqual(self.run_hook('#!/bin/sh\nprintf "%s|%s" "$1" "$KODI_PIN_LABEL"\nexit 3\n', mode),
+                             (3, "/a/it's $(x) & b/|L"))
+
+    def test_view_puts_pins_first(self):
+        pins = store.Store(self.file)
+        pins.pin('/v/Z/', 'Z')
+        listing = [{'file': '/v/a.mkv', 'label': 'a.mkv', 'filetype': 'file'},
+                   {'file': '/v/B/', 'label': 'B', 'filetype': 'directory'},
+                   {'file': '/v/Z/', 'label': 'Z', 'filetype': 'directory'}]
+        plugin = view.xbmcplugin
+        items = []
+        view.xbmcgui.ListItem.side_effect = lambda *a, **k: items.append(mock.MagicMock()) or items[-1]
+        with mock.patch.object(actions, 'open_store', return_value=pins), \
+                mock.patch.object(view, 'rpc', return_value={'files': listing}):
+            view.run(['x', '1', '?action=list&path=%2Fv%2F'])
+        entries = plugin.addDirectoryItems.call_args[0][1]
+        self.assertIn('Z', entries[0][0])
+        entries[0][1].setProperty.assert_called_with('SpecialSort', 'top')
+        self.assertEqual({entry[0] for entry in entries if not entry[2]}, {'/v/a.mkv'})
+
+    def test_unpin_runs_hook_only_when_unpinning(self):
+        pins = store.Store(self.file)
+        with mock.patch.object(actions, 'open_store', return_value=pins), \
+                mock.patch.object(actions, 'run_hook') as run, \
+                mock.patch.object(actions.ADDON, 'getSettingBool', return_value=False), \
+                mock.patch.object(actions, 'text', return_value='%s'):
+            actions.toggle('/v/Z/', 'Z')
+            run.assert_not_called()
+            actions.toggle('/v/Z/', 'Z')
+            run.assert_called_once_with('/v/Z/', 'Z')
+
+
+if __name__ == '__main__':
+    unittest.main()

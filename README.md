@@ -1,0 +1,32 @@
+# Pin Folders (`plugin.video.pinfolders`)
+
+Kodi-Addon: eine Dateiansicht für Deine Videoquellen, in der angepinnte Ordner
+immer oben stehen, unabhängig von der gewählten Sortierung. Ab Kodi 20.
+
+Kodi erlaubt Addons nicht, die eingebaute Dateiliste umzusortieren. Die Pins
+wirken deshalb nur in der Ansicht dieses Addons.
+
+## Benutzung
+
+- Videos → Video-Addons → Pin Folders öffnen (am besten als Favorit speichern).
+- Kontextmenü auf einem Ordner: „Ordner anpinnen“ / „Ordner lösen“.
+- In Kodis eigener Dateiliste gibt es ebenfalls „Ordner anpinnen / lösen“.
+
+## Skript beim Lösen
+
+In den Einstellungen aktivieren und ein Skript wählen. Es bekommt den Ordnerpfad
+als erstes und den Namen als zweites Argument, außerdem `KODI_PIN_PATH` und
+`KODI_PIN_LABEL` als Umgebungsvariablen.
+
+    #!/bin/sh
+    echo "$(date) gelöst: $1" >> /storage/pins.log
+
+- Netzwerkordner kommen als Kodi-Pfad an, z. B. `smb://nas/filme/`.
+- `.py`-Skripte laufen in Kodi und bekommen nur die Argumente.
+- `.bat`/`.cmd` (Windows) bekommen nur die Umgebungsvariablen.
+- Die Ausgabe des letzten Laufs steht in
+  `userdata/addon_data/plugin.video.pinfolders/hook.log` (nicht bei `.py`).
+
+## Tests
+
+    python3 tests/test_addon.py

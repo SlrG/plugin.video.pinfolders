@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Language: de_DE\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Pin / unpin folder"
+msgstr "Ordner anpinnen / lösen"
+
+msgctxt "#30001"
+msgid "Pin folder"
+msgstr "Ordner anpinnen"
+
+msgctxt "#30002"
+msgid "Unpin folder"
+msgstr "Ordner lösen"
+
+msgctxt "#30010"
+msgid "Pinned: %s"
+msgstr "Angepinnt: %s"
+
+msgctxt "#30011"
+msgid "Unpinned: %s"
+msgstr "Gelöst: %s"
+
+msgctxt "#30012"
+msgid "Unpin %s?"
+msgstr "%s lösen?"
+
+msgctxt "#30013"
+msgid "Script could not be started"
+msgstr "Skript konnte nicht gestartet werden"
+
+msgctxt "#30014"
+msgid "Script failed (code %s)"
+msgstr "Skript fehlgeschlagen (Code %s)"
+
+msgctxt "#30015"
+msgid "Folder could not be read"
+msgstr "Ordner konnte nicht gelesen werden"
+
+msgctxt "#30100"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "#30101"
+msgid "Show all pinned folders on the start page"
+msgstr "Alle angepinnten Ordner auf der Startseite zeigen"
+
+msgctxt "#30102"
+msgid "Ask before unpinning"
+msgstr "Vor dem Lösen nachfragen"
+
+msgctxt "#30103"
+msgid "Run a script when unpinning"
+msgstr "Beim Lösen ein Skript ausführen"
+
+msgctxt "#30104"
+msgid "Script"
+msgstr "Skript"
