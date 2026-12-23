@@ -59,3 +59,7 @@ msgstr ""
 msgctxt "#30104"
 msgid "Script"
 msgstr ""
+
+msgctxt "#30105"
+msgid "Mark pinned folders with a star"
+msgstr ""

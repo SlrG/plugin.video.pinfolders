@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.pinfolders" name="Pin Folders" version="0.1.0" provider-name="local">
+<addon id="plugin.video.pinfolders" name="Pin Folders" version="0.1.0" provider-name="SlrG">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
     </requires>
@@ -20,6 +20,9 @@
         <description lang="en_GB">Browse your video sources with pinned folders always on top. Can run a script when a folder is unpinned.</description>
         <description lang="de_DE">Zeigt Deine Videoquellen, angepinnte Ordner stehen immer oben. Beim Lösen kann ein Skript ausgeführt werden.</description>
         <platform>all</platform>
+        <assets>
+            <icon>resources/media/icon.png</icon>
+        </assets>
         <license>GPL-3.0-or-later</license>
     </extension>
 </addon>

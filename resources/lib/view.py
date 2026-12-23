@@ -66,9 +66,7 @@ def build(item, pinned):
     listitem.setArt(dict(
         {'icon': 'DefaultFolder.png' if is_folder else 'DefaultVideo.png'}, **art))
     if item.get('lastmodified'):
-        # "2026-12-22 18:30:00" -> "22.12.2026"
-        listitem.setInfo('video', {'date': '.'.join(
-            reversed(item['lastmodified'][:10].split('-')))})
+        listitem.setDateTime(item['lastmodified'].replace(' ', 'T'))
 
     if is_folder:
         if '://' in path and path.split('://')[0] in ('plugin', 'addons', 'videodb', 'library'):
@@ -76,7 +74,8 @@ def build(item, pinned):
         name = label
         if pinned:
             listitem.setProperty('SpecialSort', 'top')
-            listitem.setLabel('[B]\u2605 %s[/B]' % label)
+            if actions.ADDON.getSettingBool('mark_pins'):
+                listitem.setLabel('\u2605 %s' % label)
         listitem.addContextMenuItems([(
             actions.text(30002 if pinned else 30001),
             'RunPlugin(%s)' % url(action='toggle', path=path, label=name))])
@@ -112,6 +111,9 @@ def show(handle, path):
     xbmcplugin.addDirectoryItems(handle, entries, len(entries))
     for method in SORT_METHODS:
         xbmcplugin.addSortMethod(handle, method)
+    if path:
+        # Show the folder name like Kodi's own file view
+        xbmcplugin.setPluginCategory(handle, re.split(r'[/\\]', key(path))[-1])
     xbmcplugin.setContent(handle, 'files')
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
