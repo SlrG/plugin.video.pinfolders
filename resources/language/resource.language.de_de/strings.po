@@ -73,5 +73,5 @@ msgid "Star in the name"
 msgstr "Stern im Namen"
 
 msgctxt "#30108"
-msgid "Star as icon (the skin has to support it)"
-msgstr "Stern als Symbol (der Skin muss es unterstützen)"
+msgid "Star as icon"
+msgstr "Stern als Symbol"
