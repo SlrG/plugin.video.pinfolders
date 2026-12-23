@@ -30,3 +30,7 @@ als erstes und den Namen als zweites Argument, außerdem `KODI_PIN_PATH` und
 ## Tests
 
     python3 tests/test_addon.py
+
+## Lizenz
+
+GPL-3.0-or-later, siehe [LICENSE.txt](LICENSE.txt).

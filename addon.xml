@@ -20,6 +20,6 @@
         <description lang="en_GB">Browse your video sources with pinned folders always on top. Can run a script when a folder is unpinned.</description>
         <description lang="de_DE">Zeigt Deine Videoquellen, angepinnte Ordner stehen immer oben. Beim Lösen kann ein Skript ausgeführt werden.</description>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
     </extension>
 </addon>
