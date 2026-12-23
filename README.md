@@ -37,6 +37,7 @@ GPL-3.0-or-later, siehe [LICENSE.txt](LICENSE.txt).
 
 ## Markierung angepinnter Ordner
 
-In den Einstellungen wählbar: keine, Stern im Namen (Standard) oder Stern als
-Symbol. Skins mit festen Listensymbolen (z. B. Estuary) zeigen den Stern in der
-Liste nur, wenn sie die Eigenschaft `ListItem.Property(ListIcon)` auswerten.
+In den Einstellungen wählbar: keine, Stern im Namen oder Stern als Symbol
+(Standard). Das Symbol erscheint nur, wenn der Skin die Eigenschaft
+`ListItem.Property(ListIcon)` auswertet. Bei allen anderen Skins (z. B.
+Estuary) steht der Stern automatisch im Namen. Am Skin wird nichts geändert.

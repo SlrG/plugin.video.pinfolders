@@ -11,7 +11,7 @@ for module in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcplugin', 'xbmcvfs'):
 sys.modules['xbmcvfs'].translatePath = lambda path: path
 sys.path.insert(0, ROOT)
 
-from resources.lib import actions, hook, store, view  # noqa: E402
+from resources.lib import actions, hook, skin, store, view  # noqa: E402
 
 
 class PinTest(unittest.TestCase):
@@ -60,6 +60,37 @@ class PinTest(unittest.TestCase):
         self.assertIn('Z', entries[0][0])
         entries[0][1].setProperty.assert_called_with('SpecialSort', 'top')
         self.assertEqual({entry[0] for entry in entries if not entry[2]}, {'/v/a.mkv'})
+
+    def test_marker_follows_the_skin(self):
+        folder = os.path.join(self.temp.name, 'skin', 'xml')
+        os.makedirs(folder)
+        name = os.path.join(folder, 'Variables.xml')
+        properties = {}
+        window = mock.MagicMock()
+        window.getProperty.side_effect = lambda key: properties.get(key, '')
+        window.setProperty.side_effect = properties.__setitem__
+        with mock.patch.object(skin.xbmcvfs, 'translatePath',
+                               return_value=os.path.dirname(folder) + '/'), \
+                mock.patch.object(skin.xbmcgui, 'Window', return_value=window), \
+                mock.patch.object(actions.ADDON, 'getSettingInt') as setting:
+            def write(content, time):
+                with open(name, 'w') as handle:
+                    handle.write(content)
+                os.utime(name, (time, time))
+            setting.return_value = view.MARK_ICON
+            self.assertEqual(view.pin_marker(), view.MARK_NAME)  # no files
+            write('<value>overlays/folder.png</value>', 1000)
+            self.assertEqual(view.pin_marker(), view.MARK_NAME)
+            write('<value>$INFO[ListItem.Property(ListIcon)]</value>', 2000)
+            self.assertEqual(view.pin_marker(), view.MARK_ICON)
+            with mock.patch.object(skin, 'uses_list_icon') as read:
+                self.assertEqual(view.pin_marker(), view.MARK_ICON)
+                read.assert_not_called()
+            write('<value>overlays/folder.png</value>', 3000)  # skin update
+            self.assertEqual(view.pin_marker(), view.MARK_NAME)
+            for marker in (0, view.MARK_NAME):
+                setting.return_value = marker
+                self.assertEqual(view.pin_marker(), marker)
 
     def test_unpin_runs_hook_only_when_unpinning(self):
         pins = store.Store(self.file)

@@ -7,7 +7,7 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from . import actions
+from . import actions, skin
 from .store import key
 
 BASE = 'plugin://plugin.video.pinfolders/'
@@ -60,7 +60,17 @@ def read_folder(path):
     return None if result is None else result.get('files') or []
 
 
-def build(item, pinned):
+def pin_marker():
+    marker = actions.ADDON.getSettingInt('pin_marker')
+    if marker == MARK_ICON and not skin.shows_list_icon():
+        # The icon would not be visible in the lists of this skin
+        return MARK_NAME
+    return marker
+
+
+def build(item, marker=None):
+    """marker is None for everything that is not pinned"""
+    pinned = marker is not None
     path, label = item['file'], item['label']
     is_folder = item.get('filetype') == 'directory'
     listitem = xbmcgui.ListItem(label, offscreen=True)
@@ -76,12 +86,10 @@ def build(item, pinned):
         name = label
         if pinned:
             listitem.setProperty('SpecialSort', 'top')
-            marker = actions.ADDON.getSettingInt('pin_marker')
             if marker == MARK_NAME:
                 listitem.setLabel('\u2605 %s' % label)
             elif marker == MARK_ICON:
                 listitem.setArt({'icon': PINNED_ICON})
-                # Skins with fixed list icons can show this property instead
                 listitem.setProperty('ListIcon', PINNED_ICON)
         listitem.addContextMenuItems([(
             actions.text(30002 if pinned else 30001),
@@ -114,7 +122,8 @@ def show(handle, path):
     rows = sorted(((item, item.get('filetype') == 'directory'
                     and key(item['file']) in pins) for item in items),
                   key=lambda row: (not row[1], natural(row[0]['label'])))
-    entries = [build(item, pinned) for item, pinned in rows]
+    marker = pin_marker() if any(pinned for _, pinned in rows) else None
+    entries = [build(item, marker if pinned else None) for item, pinned in rows]
     xbmcplugin.addDirectoryItems(handle, entries, len(entries))
     for method in SORT_METHODS:
         xbmcplugin.addSortMethod(handle, method)
