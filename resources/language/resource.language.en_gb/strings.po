@@ -75,3 +75,7 @@ msgstr ""
 msgctxt "#30108"
 msgid "Star as icon"
 msgstr ""
+
+msgctxt "#30109"
+msgid "The script runs with the rights of Kodi, on some systems these are full rights. Only choose scripts you trust."
+msgstr ""

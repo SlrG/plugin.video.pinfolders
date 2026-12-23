@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+from xml.etree import ElementTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for module in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcplugin', 'xbmcvfs'):
@@ -102,6 +103,22 @@ class PinTest(unittest.TestCase):
             run.assert_not_called()
             actions.toggle('/v/Z/', 'Z')
             run.assert_called_once_with('/v/Z/', 'Z')
+
+    def test_script_needs_switch_and_file(self):
+        for enabled, script, starts in ((False, '', False), (False, '/x.sh', False),
+                                        (True, '', False), (True, '/x.sh', True)):
+            with mock.patch.object(actions.ADDON, 'getSettingBool', return_value=enabled), \
+                    mock.patch.object(actions.ADDON, 'getSettingString', return_value=script), \
+                    mock.patch.object(hook, 'run', return_value=0) as run:
+                actions.run_hook('/v/Z/', 'Z')
+                self.assertEqual(run.called, starts, (enabled, script))
+
+    def test_script_is_off_and_empty_by_default(self):
+        root = ElementTree.parse(os.path.join(ROOT, 'resources', 'settings.xml'))
+        defaults = {setting.get('id'): setting.findtext('default')
+                    for setting in root.iter('setting')}
+        self.assertEqual(defaults['hook_enabled'], 'false')
+        self.assertFalse(defaults['hook_script'])
 
 
 if __name__ == '__main__':

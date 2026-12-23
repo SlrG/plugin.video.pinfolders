@@ -14,7 +14,9 @@ wirken deshalb nur in der Ansicht dieses Addons.
 
 ## Skript beim Lösen
 
-In den Einstellungen aktivieren und ein Skript wählen. Es bekommt den Ordnerpfad
+Standardmäßig ist die Funktion aus und kein Skript hinterlegt. In den
+Einstellungen aktivieren und ein Skript wählen. Es läuft mit den Rechten von
+Kodi, also nur eigene oder vertrauenswürdige Skripte wählen. Es bekommt den Ordnerpfad
 als erstes und den Namen als zweites Argument, außerdem `KODI_PIN_PATH` und
 `KODI_PIN_LABEL` als Umgebungsvariablen.
 

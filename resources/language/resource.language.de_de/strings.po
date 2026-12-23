@@ -75,3 +75,7 @@ msgstr "Stern im Namen"
 msgctxt "#30108"
 msgid "Star as icon"
 msgstr "Stern als Symbol"
+
+msgctxt "#30109"
+msgid "The script runs with the rights of Kodi, on some systems these are full rights. Only choose scripts you trust."
+msgstr "Das Skript läuft mit den Rechten von Kodi, auf manchen Systemen sind das volle Rechte. Wähle nur Skripte, denen Du vertraust."
