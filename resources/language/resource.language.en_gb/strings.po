@@ -61,5 +61,17 @@ msgid "Script"
 msgstr ""
 
 msgctxt "#30105"
-msgid "Mark pinned folders with a star"
+msgid "Marker for pinned folders"
+msgstr ""
+
+msgctxt "#30106"
+msgid "No marker"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Star in the name"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Star as icon (the skin has to support it)"
 msgstr ""

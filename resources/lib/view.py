@@ -13,6 +13,8 @@ from .store import key
 BASE = 'plugin://plugin.video.pinfolders/'
 PROPERTIES = ['title', 'playcount', 'resume', 'runtime', 'art', 'size',
               'lastmodified']
+MARK_NAME, MARK_ICON = 1, 2
+PINNED_ICON = 'special://home/addons/plugin.video.pinfolders/resources/media/pinned.png'
 SORT_METHODS = (
     xbmcplugin.SORT_METHOD_LABEL,
     xbmcplugin.SORT_METHOD_DATE,
@@ -74,8 +76,13 @@ def build(item, pinned):
         name = label
         if pinned:
             listitem.setProperty('SpecialSort', 'top')
-            if actions.ADDON.getSettingBool('mark_pins'):
+            marker = actions.ADDON.getSettingInt('pin_marker')
+            if marker == MARK_NAME:
                 listitem.setLabel('\u2605 %s' % label)
+            elif marker == MARK_ICON:
+                listitem.setArt({'icon': PINNED_ICON})
+                # Skins with fixed list icons can show this property instead
+                listitem.setProperty('ListIcon', PINNED_ICON)
         listitem.addContextMenuItems([(
             actions.text(30002 if pinned else 30001),
             'RunPlugin(%s)' % url(action='toggle', path=path, label=name))])
